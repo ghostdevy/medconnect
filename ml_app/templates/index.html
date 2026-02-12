@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedConnect - Health Prediction AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="{{ url_for('static', filename='images/Logo-removebg-preview.png') }}" alt="MedConnect Logo"
+          class="logo-img" />
+        <span>MedConnect</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#predictions" class="nav-link">Predictions</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Your Health, Our Priority</h1>
+      <p class="hero-subtitle">Advanced AI-Powered Health Risk Assessment</p>
+      <p class="hero-description">
+        Predict and prevent health risks with cutting-edge machine learning
+        technology
+      </p>
+      <button class="cta-button" onclick="scrollToSection('predictions')">
+        Get Started
+      </button>
+    </div>
+    <div class="hero-image">
+      <img src="{{ url_for('static', filename='images/premium_photo-1702598946543-b70f1059b055.jpg') }}"
+        alt="Medical Professional" />
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">Why Choose MedConnect?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h3>Heart Disease Detection</h3>
+          <p>
+            Real-time analysis of vital signs including glucose levels, blood
+            pressure, and cardiac biomarkers.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-weight"></i>
+          </div>
+          <h3>Obesity Risk Assessment</h3>
+          <p>
+            Comprehensive BMI analysis with personalized health
+            recommendations based on your metrics.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>AI Powered</h3>
+          <p>
+            Advanced machine learning models trained on extensive medical data
+            for accurate predictions.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Secure & Private</h3>
+          <p>
+            Your health data is encrypted and stored securely with complete
+            privacy protection.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3>Instant Results</h3>
+          <p>
+            Get comprehensive health assessments in seconds, anytime,
+            anywhere.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-user-md"></i>
+          </div>
+          <h3>Expert Backed</h3>
+          <p>
+            Developed with medical professionals and validated through
+            rigorous testing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Predictions Section -->
+  <section id="predictions" class="predictions">
+    <div class="container">
+      <h2 class="section-title">Health Prediction Tools</h2>
+      <p class="section-subtitle">Choose a prediction tool to get started</p>
+
+      <div class="predictions-grid">
+        <!-- Heart Disease Prediction -->
+        <div class="prediction-card">
+          <div class="prediction-header heart-header">
+            <i class="fas fa-heart"></i>
+            <h3>Heart Disease Risk</h3>
+          </div>
+          <form id="heartForm" class="prediction-form">
+            <div class="form-group">
+              <label for="heart-age">Age (years)</label>
+              <input type="number" id="heart-age" name="age" placeholder="Enter your age" required />
+            </div>
+            <div class="form-group">
+              <label for="heart-impulse">Resting Heart Rate (bpm)</label>
+              <input type="number" id="heart-impulse" name="impulse" placeholder="Beats per minute" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="heart-pressure-high">Systolic BP (mmHg)</label>
+                <input type="number" id="heart-pressure-high" name="pressure_high" placeholder="e.g., 120" required />
+              </div>
+              <div class="form-group">
+                <label for="heart-pressure-low">Diastolic BP (mmHg)</label>
+                <input type="number" id="heart-pressure-low" name="pressure_low" placeholder="e.g., 80" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="heart-glucose">Glucose Level (mg/dL)</label>
+              <input type="number" id="heart-glucose" name="glucose" placeholder="Fasting glucose level" required />
+            </div>
+            <div class="form-group">
+              <label for="heart-troponin">Troponin Level (ng/mL)</label>
+              <input type="number" step="0.001" id="heart-troponin" name="troponin" placeholder="Cardiac troponin"
+                required />
+            </div>
+            <button type="submit" class="submit-btn heart-btn">
+              <i class="fas fa-stethoscope"></i> Analyze Heart Health
+            </button>
+            <div id="heartResult" class="results-container" style="display: none">
+              <div class="result-card">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="heartResultText"></h3>
+                <p>
+                  Please consult with a healthcare professional for
+                  confirmation and medical advice.
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Obesity Prediction -->
+        <div class="prediction-card">
+          <div class="prediction-header obesity-header">
+            <i class="fas fa-apple-alt"></i>
+            <h3>Obesity Risk Assessment</h3>
+          </div>
+          <form id="obesityForm" class="prediction-form">
+            <div class="form-group">
+              <label for="obesity-age">Age (years)</label>
+              <input type="number" id="obesity-age" name="age" placeholder="Enter your age" required />
+            </div>
+            <div class="form-group">
+              <label for="obesity-gender">Gender</label>
+              <select id="obesity-gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="obesity-height">Height (cm)</label>
+                <input type="number" id="obesity-height" name="height" placeholder="e.g., 175" required />
+              </div>
+              <div class="form-group">
+                <label for="obesity-weight">Weight (kg)</label>
+                <input type="number" id="obesity-weight" name="weight" placeholder="e.g., 75" step="0.1" required />
+              </div>
+            </div>
+            <button type="submit" class="submit-btn obesity-btn">
+              <i class="fas fa-chart-bar"></i> Calculate BMI & Risk
+            </button>
+            <div id="obesityResult" class="results-container" style="display: none">
+              <div class="result-card">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="obesityResultText"></h3>
+                <p>Talk to your doctor about a personalized health plan.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>About MedConnect</h2>
+          <p>
+            MedConnect is a revolutionary healthcare platform that leverages
+            artificial intelligence and machine learning to provide early
+            detection and risk assessment for serious health conditions.
+          </p>
+          <p>
+            Our mission is to democratize healthcare by making advanced
+            diagnostic tools accessible to everyone, empowering individuals to
+            take control of their health and make informed decisions.
+          </p>
+          <div class="about-stats">
+            <div class="stat">
+              <h4>10K+</h4>
+              <p>Users Helped</p>
+            </div>
+            <div class="stat">
+              <h4>99.2%</h4>
+              <p>Accuracy Rate</p>
+            </div>
+            <div class="stat">
+              <h4>2+</h4>
+              <p>Health Models</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <img src="{{ url_for('static', filename='images/10233871-group-of-doctors-attending-to-a-patient.jpg') }}"
+            alt="Medical Team" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">
+        Have questions? We'd love to hear from you
+      </p>
+      <form class="contact-form">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+        </div>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit" class="submit-btn contact-btn">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        &copy; 2026 MedConnect. All rights reserved. | Empowering Health
+        Decisions
+      </p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
